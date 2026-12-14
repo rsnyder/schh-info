@@ -1,10 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- SCHH Community Guide app icon: chat bubble on deep coastal blue.
-       Art stays inside the central ~55% so the same shapes work for the
-       maskable variants (generated full-bleed, rx=0). -->
+  <!-- SCHH Community Guide app icon: the sunrise mark on deep coastal blue.
+       Art stays inside the central ~58% so the same shapes work for the
+       maskable variants (generated full-bleed, rx=0). The mark is drawn
+       on its own 24-unit grid (see _includes/brand-mark.html) and scaled
+       up here; keep the two in step. -->
   <rect width="512" height="512" rx="96" fill="#1B4965"/>
-  <path d="M256 138c-73 0-132 48-132 107 0 34 20 64 51 83l-13 48 58-28c11 3 23 4 36 4 73 0 132-48 132-107s-59-107-132-107z" fill="#F6F3EC"/>
-  <circle cx="214" cy="245" r="14" fill="#1B4965"/>
-  <circle cx="256" cy="245" r="14" fill="#1B4965"/>
-  <circle cx="298" cy="245" r="14" fill="#1B4965"/>
+  <g transform="translate(256 283.5) scale(12.5)" fill="none" stroke-width="1.6" stroke-linecap="round">
+    <g stroke="#F2B87B">
+      <path d="M6 0A6 6 0 0 0-6 0"/>
+      <path d="M9 0h2M6.36-6.36l1.42-1.42M0-9v-2M-6.36-6.36l-1.42-1.42M-9 0h-2"/>
+    </g>
+    <path stroke="#fff" d="M-11 3h22M-7 6.6h14"/>
+  </g>
 </svg>

@@ -40,7 +40,11 @@ stack, 48px touch targets — senior-friendly, WCAG AA+ contrast throughout.
   Navigations are network-first with cache→`/offline/` fallback; static assets
   cache-first. **Never intercepts non-GET or cross-origin requests**, so the
   chat's cookie auth + SSE streaming and the contact form POST bypass it fully.
-- Icons in `img/` are generated from the hand-authored `img/icon.svg`:
+- The logo is the sunrise mark in `_includes/brand-mark.html` (top bar).
+  The app icons scale up the same shapes, so change them together.
+- Icons in `img/` are generated from the hand-authored `img/icon.svg`.
+  The browser-tab icon is the exception: `img/favicon.svg` and
+  `img/icon-32.png` use a heavier-lined copy that stays legible at 16px.
   ```bash
   qlmanage -t -s 512 -o /tmp img/icon.svg   # SVG → 512 PNG (macOS built-in)
   sips -z 192 192 /tmp/icon.svg.png --out img/icon-192.png   # etc.

@@ -26,7 +26,7 @@ const PRECACHE = [
   "/css/guide-chat.css?v=" + VERSION,
   "/js/guide-chat.js?v=" + VERSION,
   "/manifest.webmanifest",
-  "/img/icon.svg",
+  "/img/favicon.svg",
   "/img/icon-192.png"
 ];
 

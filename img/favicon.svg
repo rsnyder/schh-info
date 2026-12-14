@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Browser-tab icon: the sunrise mark from icon.svg with heavier lines
+       and a little more size, so it survives at 16px. Also the source for
+       icon-32.png. Not for the home-screen icons - those come from icon.svg. -->
+  <rect width="512" height="512" rx="96" fill="#1B4965"/>
+  <g transform="translate(256 288) scale(14.5)" fill="none" stroke-width="2.4" stroke-linecap="round">
+    <g stroke="#F2B87B">
+      <path d="M6 0A6 6 0 0 0-6 0"/>
+      <path d="M9 0h2M6.36-6.36l1.42-1.42M0-9v-2M-6.36-6.36l-1.42-1.42M-9 0h-2"/>
+    </g>
+    <path stroke="#fff" d="M-11 3h22M-7 6.6h14"/>
+  </g>
+</svg>
