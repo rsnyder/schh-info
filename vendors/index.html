@@ -2,20 +2,30 @@
 layout: app
 slug: vendors
 title: Vendors
-description: "A curated list of local vendors and services, including resident-owned businesses."
+description: "Local businesses and resident reports, including businesses run by fellow residents."
 ---
 <div class="container">
     <header class="page-header">
         <h1>Local Vendors &amp; Services</h1>
-        <p class="subheading">A curated list of vendors residents have found
-           helpful — including businesses run by fellow residents.</p>
+        <p class="subheading">Local businesses and resident reports.</p>
     </header>
 
-    <p class="callout vendor-disclaimer">Vendor and service listings are
-       provided as a convenience to residents. Inclusion in the guide does
-       not necessarily mean endorsement, verification, or recommendation
-       unless specifically stated. Residents should use their own judgment
-       when hiring vendors or using local services.</p>
+    {%- comment -%} Search comes first: on a phone it used to start 655px
+    down, below a long caution. It stays hidden until the list has loaded
+    (the script reveals it). {%- endcomment %}
+    <form id="vendor-search" class="vendor-search" role="search" hidden>
+        <label for="vendor-search-input" class="vendor-search-label">Find a vendor</label>
+        <input type="search" id="vendor-search-input" autocomplete="off"
+               placeholder="Plumber or company name">
+        <p class="vendor-search-hint">Or browse by category below. For a question
+           (&ldquo;who fixes screened porches?&rdquo;), <a href="/">ask the guide</a>.</p>
+    </form>
+
+    {%- comment -%} The full wording lives on /vendors/about/#listing-disclaimer.
+    {%- endcomment %}
+    <p class="vendor-disclaimer">Listings aren&rsquo;t endorsements unless one
+       says so &mdash; use your own judgment when hiring.
+       <a href="/vendors/about/#listing-disclaimer">How the vendor list works</a></p>
 
     <section class="section-block" id="browse">
         <h2 class="section-heading" id="browse-heading">
@@ -26,14 +36,6 @@ description: "A curated list of local vendors and services, including resident-o
         <p id="vendors-error" class="callout" hidden>The vendor list couldn&rsquo;t be
            loaded right now &mdash; please try again in a few minutes, or
            <a href="/contact/">let us know</a> if it keeps happening.</p>
-
-        <form id="vendor-search" class="vendor-search" role="search" hidden>
-            <label for="vendor-search-input" class="visually-hidden">Search vendors</label>
-            <input type="search" id="vendor-search-input" autocomplete="off"
-                   placeholder="Search vendors by name, service, or specialty&hellip;">
-            <p class="vendor-search-hint">Or browse by category below. For a question
-               (&ldquo;who fixes screened porches?&rdquo;), <a href="/">ask the guide</a>.</p>
-        </form>
 
         <div id="cat-grid" class="cat-grid" hidden></div>
 
@@ -119,7 +121,11 @@ description: "A curated list of local vendors and services, including resident-o
         }
         if (v.website) {
             var url = /^https?:/.test(v.website) ? v.website : "https://" + v.website;
-            var shown = v.website.replace(/^https?:\/\//, "").replace(/\/$/, "");
+            // Shown text drops the scheme, any ?query (mostly utm_ tracking
+            // from Google listings) and #fragment; the link itself is kept
+            // whole in case a site needs its query.
+            var shown = v.website.replace(/^https?:\/\//, "").replace(/[?#].*$/, "")
+                .replace(/\/$/, "");
             rows.push(["Website", '<a href="' + esc(url) + '" target="_blank" rel="noopener">'
                 + esc(shown) + "</a>"]);
         }

@@ -42,6 +42,7 @@ description: "Important community links — phone numbers, websites, and contact
                     <span class="link-list-text">
                         <strong>{{ link.title }}</strong>
                         {% if link.description %}<span>{{ link.description }}</span>{% endif %}
+                        {% if link.signin == "resident_central" %}<span class="link-signin">{% include icon.html name="lock" class="link-signin-icon" %}Needs your Resident Central sign-in (not your Guide sign-in)</span>{% endif %}
                         {% if link.phone or link.email or link.url or link.page %}
                         <span class="link-contact">
                             {% if link.phone %}<a href="tel:{{ link.phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' }}">{{ link.phone }}</a>{% endif %}

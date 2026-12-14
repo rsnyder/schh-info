@@ -99,9 +99,14 @@
 - category: "Gates & Guest Passes"
   icon: lock
   links:
+    # `signin: resident_central` shows a "needs your Resident Central
+    # sign-in" line under the entry (links/index.html): that account is the
+    # Association's, separate from the Guide's own email sign-in.
     - title: "Online Request Form"
       url: https://suncityhiltonhead.org/DwellingLive/46134~9514732
-      description: "Submit a guest pass or gate access request online. Requires Resident Central login — if you're asked to sign in, come back and tap this link again afterward."
+      link_text: "Request a guest pass"
+      signin: resident_central
+      description: "Submit a guest pass or gate access request online. If you're asked to sign in first, come back here afterward and tap Request a guest pass again."
     - title: "Main Gate"
       phone: "(843) 705-4035"
       address: "1 Sun City Blvd, Okatie, SC 29909"
@@ -128,7 +133,8 @@
     - title: "Hurricane Evacuation Map"
       url: "https://suncityhiltonhead.org/ResourceCenter/Download/46134/hurricaneevacuationinsert2026?doc_id=3344564&print=1&view=1"
       link_text: "Open map"
-      description: "Sun City's own evacuation map, from the Association's hurricane preparedness materials (resident sign-in required)."
+      signin: resident_central
+      description: "Sun City's own evacuation map, from the Association's hurricane preparedness materials."
 
 - category: "Amenities & Recreation"
   icon: heart

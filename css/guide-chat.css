@@ -87,6 +87,11 @@
   gap: .5em; padding: .3em 0;
 }
 #guide-app .ga-toolbar-sep { color: var(--ga-line); }
+#guide-app .ga-linkish[disabled] { opacity: .6; cursor: default; }
+#guide-app .ga-status { margin: 0; font-size: .9em; color: var(--ga-muted); text-align: right; }
+#guide-app .ga-status:empty { display: none; }
+#guide-app .ga-status-error { color: #a33; }
+#guide-app .ga-loading { margin: .6em 0 0; color: var(--ga-muted); }
 #guide-app .ga-messages {
   height: var(--guide-chat-height, 60vh); overflow-y: auto; overflow-x: hidden;
   padding: .5em 0;
@@ -132,13 +137,15 @@
 }
 /* answer feedback thumbs — wrap to their own line below the bot bubble */
 #guide-app .ga-msg.ga-bot { flex-wrap: wrap; }
-#guide-app .ga-feedback { flex-basis: 100%; display: flex; gap: .15em; padding: .15em 0 0 .3em; }
+#guide-app .ga-feedback { flex-basis: 100%; display: flex; gap: .25em; padding: .15em 0 0; }
 #guide-app .ga-thumb {
-  background: none; border: none; cursor: pointer; padding: .3em;
-  color: var(--ga-muted); opacity: .5; line-height: 0; border-radius: 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px;   /* a full-size tap target */
+  background: none; border: none; cursor: pointer; padding: 0;
+  color: var(--ga-muted); line-height: 0; border-radius: 8px;
 }
-#guide-app .ga-thumb:hover { opacity: 1; background: var(--ga-line); }
-#guide-app .ga-thumb svg { width: 1.05em; height: 1.05em; fill: currentColor; }
+#guide-app .ga-thumb:hover { background: var(--ga-line); }
+#guide-app .ga-thumb svg { width: 1.3em; height: 1.3em; fill: currentColor; }
 #guide-app .ga-thumb-dislike svg { transform: rotate(180deg); }
 #guide-app .ga-feedback[data-rating="like"] .ga-thumb-like,
 #guide-app .ga-feedback[data-rating="dislike"] .ga-thumb-dislike {

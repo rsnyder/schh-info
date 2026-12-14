@@ -135,26 +135,43 @@ description: "The SCHH Community Guide — a resident-created guide with AI-supp
     var notice = document.getElementById("ask-notice");
     var line = notice.querySelector(".ask-notice-line");
 
+    var SEEN = "guide-notice-seen";
+
     function set(open) {
         notice.dataset.open = String(open);
         line.setAttribute("aria-expanded", String(open));
     }
+    function markSeen() {
+        try { localStorage.setItem(SEEN, "1"); } catch (e) {}
+    }
     line.addEventListener("click", function () {
         set(notice.dataset.open !== "true");
+        markSeen();
     });
 
-    /* Auto-collapse to the one-liner the first time the resident engages
-       with the chat: scrolling the message pane (scroll events don't
-       bubble, so listen in the capture phase) or focusing an input.
+    /* A resident who has seen the full notice once gets the one-liner from
+       then on (it still opens with a tap); the open notice takes about
+       half of a phone screen away from the messages. */
+    var seen = false;
+    try { seen = !!localStorage.getItem(SEEN); } catch (e) {}
+
+    /* Otherwise auto-collapse to the one-liner the first time the resident
+       engages with the chat: scrolling the message pane (scroll events
+       don't bubble, so listen in the capture phase) or focusing an input.
        The delay guard ignores scroll-restoration events fired on load. */
     function engage(e) {
         if (performance.now() < 800) return;
         set(false);
+        markSeen();
         document.removeEventListener("scroll", engage, true);
         document.removeEventListener("focusin", engage, true);
     }
-    document.addEventListener("scroll", engage, { capture: true, passive: true });
-    document.addEventListener("focusin", engage, true);
+    if (seen) {
+        set(false);
+    } else {
+        document.addEventListener("scroll", engage, { capture: true, passive: true });
+        document.addEventListener("focusin", engage, true);
+    }
 
     /* A ?q= parameter (FAQ links) is submitted into the chat
        automatically. The chat component owns sign-in and history

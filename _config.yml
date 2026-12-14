@@ -137,7 +137,8 @@ contact:
   # The Guide's own backend (schh-community-guide bff, POST /api/contact).
   # It answers with a redirect to /thanks/ or /contact-error/.
   endpoint: "https://chat.schh.info/api/contact"
-  # Fallback shown on the contact-error page when the form endpoint is down
+  # Shown under the contact form and on the contact-error page. Mail to it
+  # lands in the Zoho mailbox (schh.info MX), not where form messages go.
   email: "contact@schh.info"
 
 # -----------------------------------------------

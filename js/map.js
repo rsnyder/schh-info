@@ -129,14 +129,16 @@ async function addAmenities(geojson) {
 function addBoundary(geojson) {
   const layer = new google.maps.Data();
   layer.addGeoJson(geojson);
-  layer.setStyle((feature) => ({
-    strokeColor: feature.getProperty("strokeColor") || "#ff0000",
-    strokeWeight: 2,
-    strokeOpacity: 0.9,
-    fillColor: feature.getProperty("fillColor") || "#ff0000",
-    fillOpacity: feature.getProperty("fillOpacity") ?? 0.08,
+  // A quiet outline in the site's blue. The boundary file asks for a red
+  // line and a 20% red fill, which read as a warning and tinted everything
+  // inside the community, so its colours are deliberately ignored.
+  layer.setStyle({
+    strokeColor: "#1B4965",
+    strokeWeight: 2.5,
+    strokeOpacity: 0.85,
+    fillOpacity: 0,
     clickable: false,
-  }));
+  });
   layer.setMap(state.map);
   state.boundary = layer;
 

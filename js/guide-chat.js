@@ -74,7 +74,7 @@
 
     <div class="ga-hidden" data-ga="chatWrap">
       <div class="ga-toolbar">
-        <button class="ga-linkish" data-ga="newConvo">Clear conversation</button>
+        <button class="ga-linkish" data-ga="newConvo">Delete chat history</button>
         <span class="ga-toolbar-sep">&middot;</span>
         <button class="ga-linkish" data-ga="inviteOpen">Invite a fellow resident</button>
         <span class="ga-toolbar-sep">&middot;</span>
@@ -94,6 +94,8 @@
         <p class="ga-note"><button class="ga-linkish" data-ga="inviteClose">Close</button></p>
         <p class="ga-error" data-ga="inviteError" role="alert"></p>
       </div>
+      <p class="ga-status" data-ga="chatStatus" role="status"></p>
+      <p class="ga-loading ga-hidden" data-ga="loading" role="status">Loading your conversation&hellip;</p>
       <div class="ga-messages" data-ga="messages" aria-live="polite"></div>
       <form class="ga-composer" data-ga="composer">
         <input data-ga="question" placeholder="Ask about events, news, amenities, rules&hellip;"
@@ -190,6 +192,10 @@
     el.login.classList.add("ga-hidden");
     el.otp.classList.add("ga-hidden");
     el.messages.innerHTML = "";
+    // Shown outside the message pane on purpose: the home page's ?q=
+    // hand-off waits for the pane's first bubble, so a placeholder inside
+    // it would send the question before the history had arrived.
+    el.loading.classList.remove("ga-hidden");
     try {
       const response = await api("/api/chat/latest", { method: "GET" });
       const data = response.ok ? await response.json() : {};
@@ -202,21 +208,46 @@
     } catch {
       greet();
     }
+    el.loading.classList.add("ga-hidden");
     el.messages.scrollTop = el.messages.scrollHeight;
     el.question.focus();
   }
 
-  // Clears the conversation on both sides: the server deletes the Dify
-  // threads (otherwise /api/chat/latest resurrects them on the next page
-  // load) and the panel resets. Deliberately does NOT focus the input: on
-  // phones that would pop the virtual keyboard the moment the resident
-  // taps Clear. If the server call fails, the panel still clears; worst
-  // case the history returns on the next reload (the old behavior).
-  function clearConversation() {
+  // Deletes the resident's saved conversations on the server (all of them:
+  // otherwise /api/chat/latest resurrects the next one on reload), after
+  // asking, and empties the panel only once the server confirms. On a
+  // failure the conversation stays on screen with an error, so nobody is
+  // told their history is gone when it isn't. Deliberately does NOT focus
+  // the input: on phones that would pop the virtual keyboard.
+  let statusTimer = null;
+  function setChatStatus(text, isError) {
+    clearTimeout(statusTimer);
+    el.chatStatus.textContent = text;
+    el.chatStatus.classList.toggle("ga-status-error", !!isError);
+    if (text && !isError) statusTimer = setTimeout(() => setChatStatus(""), 8000);
+  }
+
+  async function deleteHistory() {
+    if (!window.confirm("Delete your chat history?\n\n"
+        + "This removes your saved conversations with the Guide. It can't be undone.")) return;
+    const label = el.newConvo.textContent;
+    el.newConvo.disabled = true;
+    el.newConvo.textContent = "Deleting\u2026";
+    setChatStatus("");
+    let ok = false;
+    try {
+      ok = (await api("/api/chat/clear", { method: "POST" })).ok;
+    } catch { ok = false; }
+    el.newConvo.disabled = false;
+    el.newConvo.textContent = label;
+    if (!ok) {
+      setChatStatus("Your chat history couldn't be deleted. Try again in a moment.", true);
+      return;
+    }
     conversationId = null;
     el.messages.innerHTML = "";
     greet();
-    api("/api/chat/clear", { method: "POST" }).catch(() => {});
+    setChatStatus("Chat history deleted.");
   }
 
   function api(path, options) {
@@ -592,7 +623,7 @@
     }
   });
 
-  el.newConvo.addEventListener("click", clearConversation);
+  el.newConvo.addEventListener("click", deleteHistory);
 
   // ---------------------------------------------------------- invitations
   const invEmail = root.querySelector("#ga-inv-email");

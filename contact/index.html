@@ -40,4 +40,11 @@ title: Contact
 
         <button type="submit" class="btn btn-block">Send Message</button>
     </form>
+
+    {%- comment -%} The form needs the Guide's server; the address works
+    even while that server is down. {%- endcomment %}
+    {% if site.contact.email %}
+    <p class="contact-alt">Prefer email? Write to
+       <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</p>
+    {% endif %}
 </div>
