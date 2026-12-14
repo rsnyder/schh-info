@@ -16,7 +16,7 @@ screens, all rendered by the single layout `_layouts/app.html`:
 | `/links/` | Important links (`_data/quicklinks.yml`) with a category anchor index |
 | `/faq/` | FAQs by topic (`_data/features.yml`), questions submit to chat |
 | `/about/` | Long-form about from `_data/about.yml` |
-| `/contact/` | Contact form (Netlify function endpoint) |
+| `/contact/` | Contact form (posts to the Guide backend, `chat.schh.info/api/contact`) |
 | `/chat/` | Redirect stub to `/` (kept for old shared links) |
 | `/offline/` | Service-worker offline fallback |
 

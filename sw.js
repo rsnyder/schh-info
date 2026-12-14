@@ -48,7 +48,7 @@ self.addEventListener("fetch", event => {
   const req = event.request;
 
   /* Never touch non-GET (chat SSE posts, contact form) or anything
-     cross-origin (chat.schh.info auth/API, Netlify) — no respondWith,
+     cross-origin (chat.schh.info auth/API and contact form) — no respondWith,
      so those requests behave exactly as if no SW existed. */
   if (req.method !== "GET") return;
   if (new URL(req.url).origin !== self.location.origin) return;
